@@ -64,7 +64,7 @@ export default function Home() {
           </a>
         </div>
         <Button type="button" appName="docs" className={styles.secondary}>
-          Open alerts
+          Open Alerts
         </Button>
       </main>
       <footer className={styles.footer}>
