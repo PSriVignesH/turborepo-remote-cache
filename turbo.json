@@ -1,0 +1,52 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "//#biome-lint": {
+      "inputs": [
+        "apps/**/*.{ts,tsx,js,jsx}",
+        "packages/**/*.{ts,tsx,js,jsx}",
+        "biome.json",
+        "packages/biome-config/biome.json"
+      ],
+      "outputs": []
+    },
+    "//#biome-format": {
+      "cache": false,
+      "outputs": []
+    },
+    "//#biome-check": {
+      "cache": false,
+      "outputs": []
+    },
+    "type-check": {
+      "dependsOn": ["^type-check"],
+      "inputs": ["**/*.ts", "**/*.tsx", "tsconfig.json", "tsconfig.*.json"],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!Dockerfile*",
+        "!*.dockerfile",
+        "!.dockerignore",
+        "!.next/**"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/trace/**",
+        "!.next/analyze/**",
+        "!.next/*.log",
+        "!.next/BUILD_ID",
+         "!.next/standalone/**/.env*",
+        "!.next/standalone/**/node_modules/.cache/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
